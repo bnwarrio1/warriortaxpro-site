@@ -60,7 +60,7 @@ function page(hash, replies) {
   const els = {
     'download-link': el(), 'download-status': el(), 'download-facts': el(), 'download-placeholder': el({ hidden: false }),
     'dl-version': el(), 'dl-file': el(), 'dl-size': el(), 'dl-sha256': el(), 'dl-publisher': el(), 'dl-left': el(),
-    'dl-check': el(), 'dl-check-line': el(),
+    'dl-check': el(), 'dl-check-line': el(), 'intro-unreleased': el(),
     'download-form': el({ elements: { token: el() }, addEventListener: (ev, fn) => { listeners['download:' + ev] = fn; } }),
     'new-link-form': el({ hidden: false, elements: { licenseKey: el({ value: 'WTPE-TEST-TEST-TEST-0001' }) },
       addEventListener: (ev, fn) => { listeners['new:' + ev] = fn; } }),
@@ -143,6 +143,32 @@ test('with nothing released, or the relay out of reach, the page says so and off
   await settle();
   assert.match(down.els['download-status'].textContent, /could not be reached/);
   assert.equal(down.els['download-form'].hidden, true);
+});
+
+test('the intro says the installer is not released only in a part that starts hidden', () => {
+  const intro = html.match(/<p class="intro">[\s\S]*?<\/p>/);
+  assert.ok(intro, 'the intro');
+  assert.match(intro[0], /<span id="intro-unreleased" hidden>The installer is not released yet\. <\/span>/);
+  const shown = intro[0].replace(/<span id="intro-unreleased" hidden>[\s\S]*?<\/span>/, '');
+  assert.doesNotMatch(shown, /not released|released yet|When it is,/i, 'the rest of the intro is true before and after the release');
+  assert.match(shown, /your own download link<\/strong> to the address on your licence/);
+});
+
+test('the intro\'s "not released yet" shows only when the relay says nothing is released', async () => {
+  const none = page('#' + TOKEN, [{ status: 404, body: { error: 'No installer is published.' } }]);
+  await settle();
+  assert.equal(none.els['intro-unreleased'].hidden, false, 'shown on the relay\'s 404');
+
+  for (const [label, hash, replies] of [
+    ['a release', '#' + TOKEN, [{ status: 200, body: GOOD }]],
+    ['a link that cannot be used', '#' + TOKEN, [{ status: 403, body: { error: 'That download link cannot be used.' } }]],
+    ['the relay out of reach', '#' + TOKEN, ['down']],
+    ['no link', '', []],
+  ]) {
+    const p = page(hash, replies);
+    await settle();
+    assert.equal(p.els['intro-unreleased'].hidden, true, label + ': the page does not say it is unreleased');
+  }
 });
 
 test('an answer that is not an installer\'s description is not shown', async () => {
