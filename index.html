@@ -87,7 +87,7 @@
   /* ======= HERO ======= */
   .hero{padding:84px 0 100px;position:relative;overflow:hidden}
   /* Warrior lockup beside the season badge. Scaled and ghosted only - the
-     artwork is FIXED (a copy is with SBTPG) and must not be cropped or
+     artwork is FIXED and must not be cropped or
      recolored. 320px source for a 160px box = 2x on retina.
      The hero's top padding was cut 140->84 to absorb most of this emblem's
      height. It CANNOT go lower: .nav is position:fixed and occupies 0-69, so
@@ -104,7 +104,7 @@
      clip the crossed swords. Two stops give the falloff; one stop reads hot.
      DO NOT swap this for filter:brightness()/contrast(). That would lift the dark
      shield, and it is the only thing that would - but it recolors the rendered
-     artwork. This mark is FIXED: a copy is with SBTPG and ours must match it. */
+     artwork. This mark is FIXED. */
   .hero-emblem{display:block;width:160px;height:160px;margin:0;opacity:1;flex:0 0 auto;
     filter:drop-shadow(0 0 10px rgba(232,183,90,0.20)) drop-shadow(0 0 30px rgba(232,183,90,0.16))}
   /* The emblem and the season pill ride in ONE row, which is why the pill
