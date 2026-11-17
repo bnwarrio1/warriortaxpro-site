@@ -78,7 +78,11 @@
     method: 'POST', headers: FORM, body: 'token=' + encodeURIComponent(token),
   }).then(function (res) {
     return res.json().then(function (body) {
-      if (res.status === 404) return say('The installer is not released yet. Your link will work once it is.');
+      if (res.status === 404) {
+        // Only the relay knows whether a release exists: the intro says it is not released on its 404 alone.
+        show(el('intro-unreleased'));
+        return say('The installer is not released yet. Your link will work once it is.');
+      }
       if (res.status !== 200) return say((body && body.error) || 'This download link cannot be used. Ask for a new link below.');
       if (!described(body)) return unreachable();
 
