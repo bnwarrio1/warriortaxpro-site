@@ -50,7 +50,7 @@ through each screen, then your office setup, backups and updates.
 
 ## Help
 
-Email **support@warriortaxpro.com** or call **(773) 827-1858**, Monday to Saturday, 8 AM to 8 PM
+Email **support@warriortaxpro.com** or call **(708) 797-3148**, Monday to Saturday, 8 AM to 8 PM
 Central (extended during tax season). Please never send Social Security numbers, passwords or
 recovery codes by email or text.
 
