@@ -25,3 +25,17 @@ test('the state card states the 14 states as ruled', () => {
 test('the state card no longer claims all 50 states', () => {
   assert.doesNotMatch(text, /50 states|fifty states|every state/i);
 });
+
+// The rest of the homepage says the same (the architect, 2026-12-04 17:03): no line anywhere still claims all 50 states.
+test('no line on the homepage claims all 50 states', () => {
+  assert.doesNotMatch(html, /50 states|fifty states|every state a client/i);
+});
+
+test('the descriptions, the stats and the filing feature say 14 states and counting', () => {
+  const said = 'Professional tax software for EROs. Federal returns for clients in every state; state e-file in 14 states and counting. Unlimited returns, automated due diligence.';
+  assert.ok(html.includes(`<meta name="description" content="${said}" />`));
+  assert.ok(html.includes(`<meta property="og:description" content="${said}" />`));
+  assert.ok(html.includes('built for the clients you actually see'));
+  assert.ok(html.includes('plus state returns in 14 states and counting.</div>'));
+  assert.ok(html.includes('Federal e-file nationwide, with state e-file in 14 states and counting, and more states as each approves.'));
+});
