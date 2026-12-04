@@ -51,10 +51,11 @@ test('C22: security, privacy and terms name the do-it-yourself service as the ta
   }
 });
 
-// Ruling 2026-12-05 00:55: a legal page's Last Updated moves only where its text changed. This PR changed the security,
-// privacy and terms pages (C22: the do-it-yourself service named Warrior Tax Online), so those three say December 5, 2026.
-test('the legal pages whose text changed say Last Updated December 5, 2026', () => {
+// The architect's rulings (00:55, 03:00): a legal page's Last Updated moves only where its text changed, to the real date of
+// the change. This PR changed the security, privacy and terms pages (C22: the do-it-yourself service named Warrior Tax
+// Online) on December 4, 2026.
+test('the legal pages whose text changed say Last Updated December 4, 2026', () => {
   for (const f of ['security.html', 'privacy-policy.html', 'terms.html']) {
-    assert.match(page(f), /Last Updated: December 5, 2026<\/p>/, f);
+    assert.match(page(f), /Last Updated: December 4, 2026<\/p>/, f);
   }
 });
