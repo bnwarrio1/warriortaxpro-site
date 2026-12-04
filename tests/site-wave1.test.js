@@ -33,3 +33,10 @@ test('B37: the EFIN and email boxes are dark fields with a cyan focus ring, not 
   assert.match(index, /\.buy input:focus\{[^}]*border-color:var\(--teal\)[^}]*\}/);
   assert.match(index, /@media \(max-width:600px\)\{[^\n]*\.buy input\{[^}]*width:100%/);
 });
+
+test('C22: the home and download pages name the browser product and its address as the table says', () => {
+  assert.ok(!index.includes('Warrior Tax Pro Elite Online'));
+  assert.ok(index.includes(`<span class="pname">${PRODUCTS.browser.name}</span>`));
+  const download = page('download.html');
+  assert.ok(download.includes(`<strong>${PRODUCTS.browser.name}</strong> ($799) is a web account at ${PRODUCTS.browser.domain}.`));
+});
