@@ -27,3 +27,9 @@ test('the hero says both ways an ERO works, and claims nothing about shared acco
   assert.ok(lede.includes('on your desktop or in your browser'));
   assert.doesNotMatch(lede, /one account|same returns|same e-file|sync/i);
 });
+
+test('B37: the EFIN and email boxes are dark fields with a cyan focus ring, not browser-white', () => {
+  assert.match(index, /\.buy input\{[^}]*background:var\(--bg-2\)[^}]*\}/);
+  assert.match(index, /\.buy input:focus\{[^}]*border-color:var\(--teal\)[^}]*\}/);
+  assert.match(index, /@media \(max-width:600px\)\{[^\n]*\.buy input\{[^}]*width:100%/);
+});
