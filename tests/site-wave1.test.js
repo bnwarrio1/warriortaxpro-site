@@ -20,3 +20,10 @@ test('A29: the pricing card says it is available now and when e-file opens, not 
   assert.ok(!index.includes('Pre-order: access opens Nov 22, 2026'));
   assert.ok(index.includes('Available now. E-file opens when the IRS opens the 2027 filing season.'));
 });
+
+test('the hero says both ways an ERO works, and claims nothing about shared accounts or returns', () => {
+  const lede = index.match(/<p class="lede">([^<]*)<\/p>/)[1];
+  assert.ok(!/desktop-first/i.test(lede));
+  assert.ok(lede.includes('on your desktop or in your browser'));
+  assert.doesNotMatch(lede, /one account|same returns|same e-file|sync/i);
+});
