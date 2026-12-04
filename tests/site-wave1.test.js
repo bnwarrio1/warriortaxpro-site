@@ -1,0 +1,22 @@
+// UX audit wave 1, the site's items (lane 6's audit; Bassam approved; the architect 2026-12-04 21:16-22:16): the pricing
+// line that still said pre-order (A29), the hero that said desktop-first, the EFIN form's unstyled boxes (B37), and one
+// naming table on every page (C22). Run: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const page = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+const index = page('index.html');
+
+// C22: the naming table (the architect 22:08, Bassam 22:14). One name and one address per product.
+const PRODUCTS = {
+  desktop: { name: 'Warrior Tax Pro Elite', is: 'desktop, for EROs' },
+  browser: { name: 'Warrior Tax Pro Online', is: 'browser, for EROs', domain: 'warriortaxproonline.com' },
+  consumer: { name: 'Warrior Tax Online', is: 'do-it-yourself', domain: 'warriortaxonline.com' },
+};
+
+test('A29: the pricing card says it is available now and when e-file opens, not a past pre-order date', () => {
+  assert.ok(!index.includes('Pre-order: access opens Nov 22, 2026'));
+  assert.ok(index.includes('Available now. E-file opens when the IRS opens the 2027 filing season.'));
+});
