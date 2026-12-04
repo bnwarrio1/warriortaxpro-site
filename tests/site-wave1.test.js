@@ -40,3 +40,13 @@ test('C22: the home and download pages name the browser product and its address 
   const download = page('download.html');
   assert.ok(download.includes(`<strong>${PRODUCTS.browser.name}</strong> ($799) is a web account at ${PRODUCTS.browser.domain}.`));
 });
+
+test('C22: security, privacy and terms name the do-it-yourself service as the table says, at its address', () => {
+  for (const f of ['security.html', 'privacy-policy.html', 'terms.html']) {
+    const text = page(f);
+    assert.ok(!text.includes('app.warriortaxpro.com'), f);
+    assert.ok(text.includes(`<strong>${PRODUCTS.consumer.name}</strong>`), f);
+    assert.ok(text.includes(`href="https://${PRODUCTS.consumer.domain}">${PRODUCTS.consumer.domain}</a>`), f);
+    assert.doesNotMatch(text, /Warrior Tax Pro Online[^.]*self-prepared|self-prepared[^.]*Warrior Tax Pro Online/, f);
+  }
+});
