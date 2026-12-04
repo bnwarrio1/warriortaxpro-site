@@ -50,3 +50,11 @@ test('C22: security, privacy and terms name the do-it-yourself service as the ta
     assert.doesNotMatch(text, /Warrior Tax Pro Online[^.]*self-prepared|self-prepared[^.]*Warrior Tax Pro Online/, f);
   }
 });
+
+// Ruling 2026-12-05 00:55: a legal page's Last Updated moves only where its text changed. This PR changed the security,
+// privacy and terms pages (C22: the do-it-yourself service named Warrior Tax Online), so those three say December 5, 2026.
+test('the legal pages whose text changed say Last Updated December 5, 2026', () => {
+  for (const f of ['security.html', 'privacy-policy.html', 'terms.html']) {
+    assert.match(page(f), /Last Updated: December 5, 2026<\/p>/, f);
+  }
+});
