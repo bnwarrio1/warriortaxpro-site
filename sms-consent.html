@@ -62,6 +62,7 @@
         }
         
         .section {
+            overflow-wrap: anywhere;
             background: #161B22;
             border: 1px solid #30363D;
             border-radius: 12px;
@@ -80,6 +81,7 @@
         }
         
         .section h2 .num {
+            flex-shrink: 0;
             background: #00BCD4;
             color: #0D1117;
             width: 28px;
@@ -171,13 +173,10 @@
         }
         
         .form-row {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
             gap: 16px;
             margin-bottom: 12px;
-        }
-        
-        .form-field {
-            flex: 1;
         }
         
         .form-field label {
@@ -220,6 +219,7 @@
         }
         
         .checkbox-row input[type="checkbox"] {
+            flex-shrink: 0;
             margin-top: 3px;
             width: 16px;
             height: 16px;
@@ -296,6 +296,17 @@
         }
         
         .footer a { color: #00BCD4; text-decoration: none; }
+
+        @media (max-width: 540px) {
+            .header-inner { padding: 0 16px; }
+            .container { padding: 28px 16px 40px; }
+            .section { padding: 18px 14px; }
+            .highlight, .verbal-script, .mockup-body, .consent-section { padding: 14px; }
+            .form-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .checkbox-row input[type="checkbox"] { width: 20px; height: 20px; }
+            .checkbox-row label { font-size: 16px; }
+            .disclosure-text { font-size: 14px; }
+        }
     </style>
 </head>
 <body>
