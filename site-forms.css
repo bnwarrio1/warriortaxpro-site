@@ -1,0 +1,69 @@
+:root {
+    color-scheme: dark;
+    --bg: #060b14;
+    --bg2: #0a1220;
+    --bg3: #0f1624;
+    --border: #334155;
+    --cyan: #5eead4;
+    --cyan-bright: #38bdf8;
+    --gradient: linear-gradient(135deg, var(--cyan), var(--cyan-bright) 50%, #818cf8);
+    --text: #fafafa;
+    --text2: #b6c3d4;
+    --text3: #94a3b8;
+    --title-font: 'Inter Tight', 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: radial-gradient(ellipse at top right, rgba(56, 189, 248, .10), transparent 46rem), var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+button, input, textarea, select { font-family: inherit; }
+h1, h2, h3 { font-family: var(--title-font); }
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* The compact header used on the site's waitlist page. */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 14, 15, .92);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid #1e293b;
+}
+
+.nav-inner {
+    max-width: 1280px;
+    min-height: 68px;
+    margin: 0 auto;
+    padding: 8px clamp(16px, 5vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.nav a { text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.wmark {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--gradient);
+    color: #05070c;
+    font: 800 16px var(--title-font);
+}
+.wordmark { font: 700 16px var(--title-font); }
+.wordmark em { color: var(--text3); font-style: normal; font-weight: 500; }
+.back { color: var(--text3); font-size: 13px; }
+.back:hover { color: var(--text); }

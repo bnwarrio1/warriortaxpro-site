@@ -2,87 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload Documents | Warrior Tax Pro</title>
     <meta name="description" content="Securely upload your tax documents to your tax preparer.">
+    <link rel="stylesheet" href="/site-forms.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0D1117;
-            --bg2: #161B22;
-            --bg3: #1C2128;
-            --border: #21262D;
-            --cyan: #00BCD4;
-            --cyan-bright: #00E5FF;
-            --green: #2E7D32;
-            --green-light: #4CAF50;
-            --red: #C62828;
-            --red-light: #E53935;
-            --orange: #E65100;
-            --text: #E6EDF3;
-            --text2: #8B949E;
-            --text3: #484F58;
+            --green: #2e7d54;
+            --green-light: #6ee7b7;
+            --red-light: #fca5a5;
+            --orange: #fbbf24;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            min-height: 100dvh;
-        }
-
-        /* HEADER */
-        .header {
-            background: var(--bg2);
-            border-bottom: 1px solid var(--border);
-            padding: 16px 20px;
-            text-align: center;
-        }
-
-        .header-brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .header-logo {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, var(--cyan), var(--cyan-bright));
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
-            color: var(--bg);
-        }
-
-        .header-name {
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .header-name span { color: var(--cyan); }
-
-        .header-secure {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            margin-top: 6px;
-            font-size: 11px;
-            color: var(--green-light);
-            font-weight: 500;
-        }
+        * { margin: 0; padding: 0; }
 
         /* MAIN CONTAINER */
         .container {
-            max-width: 500px;
+            max-width: 640px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -143,7 +82,7 @@
         .error-screen p {
             color: var(--text2);
             font-size: 14px;
-            font-weight: 300;
+            font-weight: 400;
             line-height: 1.6;
         }
 
@@ -173,7 +112,7 @@
         .welcome-card p {
             font-size: 13px;
             color: var(--text2);
-            font-weight: 300;
+            font-weight: 400;
             line-height: 1.6;
         }
 
@@ -305,7 +244,6 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 10px;
-            font-family: 'Outfit', sans-serif;
             font-size: 13px;
             font-weight: 600;
             color: var(--text);
@@ -323,7 +261,7 @@
         }
 
         .upload-btn.camera {
-            background: linear-gradient(135deg, var(--cyan), var(--cyan-bright));
+            background: var(--gradient);
             color: var(--bg);
             border: none;
         }
@@ -421,7 +359,19 @@
             margin-top: 8px;
             text-align: center;
         }
-        .submit-hint:empty { display: none; }
+        .submit-hint:not(:empty) {
+            padding: 10px 12px;
+            border: 1px solid currentColor;
+            border-radius: 8px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+        .submit-hint:empty { margin: 0; }
+        .submit-hint[role="status"] { color: var(--text2); }
+        .file-info .field { margin-top: 6px; overflow-wrap: anywhere; }
+        .file-info select { min-width: 0; }
+        #infoError { scroll-margin-block: 5rem; }
+        .welcome-card p + p { margin-top: 10px; }
 
         /* SUBMIT */
         .submit-section {
@@ -448,6 +398,9 @@
             transition: background 0.2s;
         }
 
+        .info-card-header::-webkit-details-marker { display: none; }
+        .info-card-header:focus-visible { outline-offset: -3px; }
+
         .info-card-header:hover {
             background: rgba(0, 188, 212, 0.03);
         }
@@ -458,57 +411,61 @@
             gap: 10px;
         }
 
-        .info-card-label h3 {
+        .info-card-label strong {
             font-size: 14px;
             font-weight: 600;
         }
 
-        .info-card-label p {
+        .info-card-label small {
+            display: block;
             font-size: 11px;
             color: var(--text3);
         }
 
         .info-toggle {
             font-size: 22px;
-            font-weight: 300;
+            font-weight: 400;
             color: var(--cyan);
             transition: transform 0.3s;
             width: 28px;
             text-align: center;
         }
 
-        .info-toggle.open {
+        details[open] .info-toggle {
             transform: rotate(45deg);
         }
 
-        .info-card-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.3s ease;
-            padding: 0 16px;
-        }
-
-        .info-card-body.open {
-            max-height: 800px;
-            padding: 0 16px 20px;
-        }
+        .info-card-body { padding: 0 16px 20px; }
 
         .form-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 8px;
+            display: grid;
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
+            align-items: end;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .field {
+            display: grid;
+            gap: 5px;
+            color: var(--text2);
+            font-size: 14px;
+            min-width: 0;
+        }
+
+        @media (max-width: 540px) {
+            .form-row { grid-auto-flow: row; }
         }
 
         .info-input {
-            flex: 1;
-            background: var(--bg);
+            min-width: 0;
+            background: var(--bg3);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 11px 14px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
+            font-size: 16px;
             color: var(--text);
-            outline: none;
             transition: border-color 0.2s;
             width: 100%;
         }
@@ -520,9 +477,6 @@
         .info-input::placeholder {
             color: var(--text3);
         }
-
-        .info-input.info-sm { max-width: 45%; }
-        .info-input.info-xs { max-width: 30%; }
 
         select.info-input {
             appearance: none;
@@ -539,10 +493,8 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 12px 14px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 14px;
+            font-size: 16px;
             color: var(--text);
-            outline: none;
             resize: vertical;
             min-height: 120px;
             transition: border-color 0.2s;
@@ -612,7 +564,6 @@
             border: 1px dashed var(--border);
             border-radius: 8px;
             padding: 12px;
-            font-family: 'Outfit', sans-serif;
             font-size: 13px;
             font-weight: 600;
             color: var(--cyan);
@@ -639,12 +590,11 @@
 
         .submit-btn {
             width: 100%;
-            background: linear-gradient(135deg, var(--cyan), var(--cyan-bright));
+            background: var(--gradient);
             color: var(--bg);
             border: none;
             padding: 16px;
             border-radius: 10px;
-            font-family: 'Outfit', sans-serif;
             font-size: 16px;
             font-weight: 700;
             cursor: pointer;
@@ -664,11 +614,11 @@
         }
 
         .submit-note {
-            text-align: center;
-            font-size: 11px;
-            color: var(--text3);
+            text-align: left;
+            font-size: 14px;
+            color: var(--text2);
             margin-top: 10px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         /* SUCCESS SCREEN */
@@ -712,7 +662,7 @@
         .success-screen p {
             font-size: 14px;
             color: var(--text2);
-            font-weight: 300;
+            font-weight: 400;
             line-height: 1.7;
             max-width: 360px;
             margin: 0 auto;
@@ -766,16 +716,17 @@
 </head>
 <body>
 
-    <!-- HEADER -->
-    <div class="header">
-        <div class="header-brand">
-            <div class="header-logo">W</div>
-            <div class="header-name">Warrior Tax Pro <span>Elite</span></div>
-        </div>
-        <div class="header-secure">🔒 Secure Document Upload</div>
-    </div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="wmark">W</span>
+      <span class="wordmark">Warrior <em>Tax Pro Elite</em></span>
+    </a>
+    <a class="back" href="/">← Back to site</a>
+  </div>
+</header>
 
-    <div class="container">
+    <main class="container" aria-label="Secure Document Upload">
 
         <!-- LOADING SCREEN -->
         <div class="screen active" id="loadingScreen">
@@ -786,7 +737,7 @@
         </div>
 
         <!-- ERROR SCREEN -->
-        <div class="screen" id="errorScreen">
+        <div class="screen" id="errorScreen" role="alert">
             <div class="error-screen">
                 <div class="error-icon">⚠️</div>
                 <h2 id="errorTitle">Link Expired</h2>
@@ -836,48 +787,58 @@
                 </p>
 
                 <!-- Dependents -->
-                <div class="info-card">
-                    <div class="info-card-header" onclick="toggleInfoCard('dependents')">
-                        <div class="info-card-label">
-                            <div class="upload-card-icon">👨‍👩‍👧‍👦</div>
-                            <div>
-                                <h3>Dependents</h3>
-                                <p>First and last name, date of birth, last 4 of SSN, relationship</p>
-                            </div>
-                        </div>
-                        <div class="info-toggle" id="toggle-dependents">+</div>
-                    </div>
+                <details class="info-card">
+                    <summary class="info-card-header">
+                        <span class="info-card-label">
+                            <span class="upload-card-icon" aria-hidden="true">👨‍👩‍👧‍👦</span>
+                            <span>
+                                <strong>Dependents</strong>
+                                <small>First and last name, date of birth, last 4 of SSN, relationship</small>
+                            </span>
+                        </span>
+                        <span class="info-toggle" aria-hidden="true">+</span>
+                    </summary>
                     <div class="info-card-body" id="body-dependents">
                         <!-- Rows are rendered by dependentRowHtml() - one template, not two. -->
                         <div id="dependents-list"></div>
                         <button class="add-dep-btn" onclick="addDependent()">+ Add Another Dependent</button>
                     </div>
-                </div>
+                </details>
 
                 <!-- Childcare -->
-                <div class="info-card">
-                    <div class="info-card-header" onclick="toggleInfoCard('childcare')">
-                        <div class="info-card-label">
-                            <div class="upload-card-icon">🧒</div>
-                            <div>
-                                <h3>Childcare / Daycare</h3>
-                                <p>Provider name, address, amount paid</p>
-                            </div>
-                        </div>
-                        <div class="info-toggle" id="toggle-childcare">+</div>
-                    </div>
+                <details class="info-card">
+                    <summary class="info-card-header">
+                        <span class="info-card-label">
+                            <span class="upload-card-icon" aria-hidden="true">🧒</span>
+                            <span>
+                                <strong>Childcare / Daycare</strong>
+                                <small>Provider name, address, amount paid</small>
+                            </span>
+                        </span>
+                        <span class="info-toggle" aria-hidden="true">+</span>
+                    </summary>
                     <div class="info-card-body" id="body-childcare">
                         <div class="form-row">
-                            <input type="text" placeholder="Provider / Daycare Name" class="info-input" id="childcare-name">
+                            <label class="field">Provider / Daycare Name
+                                <input type="text" class="info-input" id="childcare-name">
+                            </label>
                         </div>
                         <!-- The address as the return stores it: street, city, state, ZIP. -->
                         <div class="form-row">
-                            <input type="text" placeholder="Provider Street Address" class="info-input" id="childcare-street">
+                            <label class="field">Provider Street Address
+                                <input type="text" class="info-input" id="childcare-street">
+                            </label>
                         </div>
                         <div class="form-row">
-                            <input type="text" placeholder="City" class="info-input" id="childcare-city">
-                            <select class="info-input info-xs" id="childcare-state"></select>
-                            <input type="text" placeholder="ZIP" class="info-input info-xs" id="childcare-zip" maxlength="10" inputmode="numeric">
+                            <label class="field">City
+                                <input type="text" class="info-input" id="childcare-city">
+                            </label>
+                            <label class="field">State
+                                <select class="info-input" id="childcare-state"></select>
+                            </label>
+                            <label class="field">ZIP
+                                <input type="text" class="info-input" id="childcare-zip" maxlength="10" inputmode="numeric">
+                            </label>
                         </div>
                         <!-- Which number it is - the client knows; the return has to ask. -->
                         <div class="check-group">
@@ -885,27 +846,31 @@
                             <label class="info-check"><input type="radio" name="childcare-tin-type" value="SSN"> Provider uses their SSN (a person)</label>
                         </div>
                         <div class="form-row">
-                            <input type="text" placeholder="Provider EIN or SSN" class="info-input" id="childcare-ein">
-                            <input type="number" placeholder="Amount Paid ($)" class="info-input info-sm" id="childcare-amount">
+                            <label class="field">Provider EIN or SSN
+                                <input type="text" class="info-input" id="childcare-ein">
+                            </label>
+                            <label class="field">Amount Paid ($)
+                                <input type="number" class="info-input" id="childcare-amount">
+                            </label>
                         </div>
                         <!-- One checkbox per dependent entered above, rendered by renderChildcareChildren(). -->
                         <div class="check-group-note">Which of your dependents attended?</div>
                         <div class="check-group" id="childcare-children"></div>
                     </div>
-                </div>
+                </details>
 
                 <!-- Address & Personal Changes -->
-                <div class="info-card">
-                    <div class="info-card-header" onclick="toggleInfoCard('personal')">
-                        <div class="info-card-label">
-                            <div class="upload-card-icon">🏠</div>
-                            <div>
-                                <h3>Address & Personal Info</h3>
-                                <p>New address, marital status changes</p>
-                            </div>
-                        </div>
-                        <div class="info-toggle" id="toggle-personal">+</div>
-                    </div>
+                <details class="info-card">
+                    <summary class="info-card-header">
+                        <span class="info-card-label">
+                            <span class="upload-card-icon" aria-hidden="true">🏠</span>
+                            <span>
+                                <strong>Address & Personal Info</strong>
+                                <small>New address, marital status changes</small>
+                            </span>
+                        </span>
+                        <span class="info-toggle" aria-hidden="true">+</span>
+                    </summary>
                     <div class="info-card-body" id="body-personal">
                         <label class="info-check" style="margin-bottom:12px;">
                             <input type="checkbox" id="address-changed" onchange="document.getElementById('new-address-fields').style.display=this.checked?'block':'none'"> 
@@ -913,73 +878,93 @@
                         </label>
                         <div id="new-address-fields" style="display:none;">
                             <div class="form-row">
-                                <input type="text" placeholder="New Street Address" class="info-input" id="new-address">
+                                <label class="field">New Street Address
+                                    <input type="text" class="info-input" id="new-address">
+                                </label>
                             </div>
                             <div class="form-row">
-                                <input type="text" placeholder="City" class="info-input" id="new-city">
-                                <input type="text" placeholder="State" class="info-input info-xs" id="new-state">
-                                <input type="text" placeholder="ZIP" class="info-input info-xs" id="new-zip">
+                                <label class="field">City
+                                    <input type="text" class="info-input" id="new-city">
+                                </label>
+                                <label class="field">State
+                                    <input type="text" class="info-input" id="new-state">
+                                </label>
+                                <label class="field">ZIP
+                                    <input type="text" class="info-input" id="new-zip">
+                                </label>
                             </div>
                         </div>
                         <div class="form-row" style="margin-top:12px;">
-                            <select class="info-input" id="filing-status">
-                                <option value="">Filing Status (if known)</option>
-                                <option value="single">Single</option>
-                                <option value="mfj">Married Filing Jointly</option>
-                                <option value="mfs">Married Filing Separately</option>
-                                <option value="hoh">Head of Household</option>
-                                <option value="qss">Qualifying Surviving Spouse</option>
-                            </select>
+                            <label class="field">Filing status (if known)
+                                <select class="info-input" id="filing-status">
+                                    <option value="">Filing Status (if known)</option>
+                                    <option value="single">Single</option>
+                                    <option value="mfj">Married Filing Jointly</option>
+                                    <option value="mfs">Married Filing Separately</option>
+                                    <option value="hoh">Head of Household</option>
+                                    <option value="qss">Qualifying Surviving Spouse</option>
+                                </select>
+                            </label>
                         </div>
                     </div>
-                </div>
+                </details>
 
                 <!-- Bank Account -->
-                <div class="info-card">
-                    <div class="info-card-header" onclick="toggleInfoCard('bank')">
-                        <div class="info-card-label">
-                            <div class="upload-card-icon">🏦</div>
-                            <div>
-                                <h3>Direct Deposit Info</h3>
-                                <p>Bank routing & account number</p>
-                            </div>
-                        </div>
-                        <div class="info-toggle" id="toggle-bank">+</div>
-                    </div>
+                <details class="info-card">
+                    <summary class="info-card-header">
+                        <span class="info-card-label">
+                            <span class="upload-card-icon" aria-hidden="true">🏦</span>
+                            <span>
+                                <strong>Direct Deposit Info</strong>
+                                <small>Bank routing & account number</small>
+                            </span>
+                        </span>
+                        <span class="info-toggle" aria-hidden="true">+</span>
+                    </summary>
                     <div class="info-card-body" id="body-bank">
                         <div class="form-row">
-                            <input type="text" placeholder="Bank Name" class="info-input" id="bank-name">
+                            <label class="field">Bank Name
+                                <input type="text" class="info-input" id="bank-name">
+                            </label>
                         </div>
                         <div class="form-row">
-                            <input type="text" placeholder="Routing Number (9 digits)" class="info-input" id="bank-routing" maxlength="9">
-                            <input type="text" placeholder="Account Number" class="info-input" id="bank-account">
+                            <label class="field">Routing Number (9 digits)
+                                <input type="text" class="info-input" id="bank-routing" maxlength="9">
+                            </label>
+                            <label class="field">Account Number
+                                <input type="text" class="info-input" id="bank-account">
+                            </label>
                         </div>
                         <div class="form-row">
-                            <select class="info-input info-sm" id="bank-type">
-                                <option value="">Account Type</option>
-                                <option value="checking">Checking</option>
-                                <option value="savings">Savings</option>
-                            </select>
+                            <label class="field">Account type
+                                <select class="info-input" id="bank-type">
+                                    <option value="">Account Type</option>
+                                    <option value="checking">Checking</option>
+                                    <option value="savings">Savings</option>
+                                </select>
+                            </label>
                         </div>
                     </div>
-                </div>
+                </details>
 
                 <!-- Notes to Preparer -->
-                <div class="info-card">
-                    <div class="info-card-header" onclick="toggleInfoCard('notes')">
-                        <div class="info-card-label">
-                            <div class="upload-card-icon">💬</div>
-                            <div>
-                                <h3>Notes to Preparer</h3>
-                                <p>Anything else we should know</p>
-                            </div>
-                        </div>
-                        <div class="info-toggle" id="toggle-notes">+</div>
-                    </div>
+                <details class="info-card">
+                    <summary class="info-card-header">
+                        <span class="info-card-label">
+                            <span class="upload-card-icon" aria-hidden="true">💬</span>
+                            <span>
+                                <strong>Notes to Preparer</strong>
+                                <small>Anything else we should know</small>
+                            </span>
+                        </span>
+                        <span class="info-toggle" aria-hidden="true">+</span>
+                    </summary>
                     <div class="info-card-body" id="body-notes">
-                        <textarea class="info-textarea" id="preparer-notes" placeholder="Examples:&#10;• I started a new job in June&#10;• I sold my house in October&#10;• I have a new baby born in 2025&#10;• I paid tuition for college&#10;• I received unemployment benefits&#10;• I moved from Indiana to Illinois"></textarea>
+                        <label class="field">Notes for your tax preparer
+                            <textarea class="info-textarea" id="preparer-notes" placeholder="Examples:&#10;• I started a new job in June&#10;• I sold my house in October&#10;• I have a new baby born in 2025&#10;• I paid tuition for college&#10;• I received unemployment benefits&#10;• I moved from Indiana to Illinois"></textarea>
+                        </label>
                     </div>
-                </div>
+                </details>
             </div>
 
             <!-- SUBMIT -->
@@ -987,17 +972,17 @@
                 <div class="file-count-summary">
                     <strong id="totalCount">0</strong> documents ready to submit
                 </div>
-                <button class="submit-btn" id="submitBtn" onclick="submitAll()">
+                <button class="submit-btn" id="submitBtn" aria-describedby="submitHint infoError" onclick="submitAll()">
                     Submit Documents & Info
                 </button>
-                <div class="submit-hint" id="submitHint"></div>
-                <div class="submit-hint" id="infoError"></div>
+                <div class="submit-hint" id="submitHint" role="status"></div>
+                <div class="submit-hint" id="infoError" tabindex="-1" role="alert"></div>
                 <p class="submit-note" data-disclosure="submit">By submitting, you authorize Warrior Financial Services LLC to share the documents you upload with Microsoft Azure and Anthropic for the purpose of reading them into your tax return. Your information is accessible only to your assigned tax preparer. See our <a href="privacy-policy.html">Privacy Policy</a> for how long it is kept.</p>
             </div>
         </div>
 
         <!-- SUCCESS SCREEN -->
-        <div class="screen" id="successScreen">
+        <div class="screen" id="successScreen" role="status">
             <div class="success-screen">
                 <div class="success-icon">✅</div>
                 <h2>Documents Submitted!</h2>
@@ -1010,7 +995,7 @@
             </div>
         </div>
 
-    </div>
+    </main>
 
     <!-- FOOTER -->
     <div class="footer">
@@ -1019,7 +1004,7 @@
     </div>
 
     <!-- CAMERA INPUT (hidden) -->
-    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
+    <input type="file" id="cameraInput" aria-label="Take a document photo" accept="image/*" capture="environment" style="display:none">
 
     <script>
         // ============================================================
@@ -1072,7 +1057,7 @@
                 <div class="upload-card" id="card-${k}">
                     <div class="upload-card-header">
                         <div class="upload-card-label">
-                            <div class="upload-card-icon">${t.icon}</div>
+                            <div class="upload-card-icon" aria-hidden="true">${t.icon}</div>
                             <div>
                                 <h3>${esc(t.title)}</h3>
                                 <p>${esc(t.hint)}</p>
@@ -1088,10 +1073,11 @@
                         <div class="upload-zone-hint">${esc(PHOTO_HINT)}</div>
                     </div>
                     <div class="upload-buttons">
-                        <button class="upload-btn camera" onclick="capturePhoto('${k}')">📷 Take Photo</button>
-                        <button class="upload-btn" onclick="document.getElementById('input-${k}').click()">📁 Browse</button>
+                        <button class="upload-btn camera" aria-label="Take photo for ${esc(t.title)}" onclick="capturePhoto('${k}')">📷 Take Photo</button>
+                        <button class="upload-btn" aria-label="Browse files for ${esc(t.title)}" onclick="document.getElementById('input-${k}').click()">📁 Browse</button>
                     </div>
-                    <input type="file" id="input-${k}" multiple accept="image/*,.pdf" onchange="handleFiles(this.files,'${k}')">
+                    <input type="file" id="input-${k}" aria-label="${esc(t.title)} files" multiple accept="image/*,.pdf" onchange="handleFiles(this.files,'${k}')">
+                    <div class="submit-hint" id="error-${k}" role="alert"></div>
                     <div class="file-list" id="files-${k}"></div>
                 </div>`;
         }
@@ -1116,16 +1102,6 @@
         let depCount = 1;
 
         // ============================================================
-        // INFO CARD TOGGLES
-        // ============================================================
-        function toggleInfoCard(id) {
-            const body = document.getElementById(`body-${id}`);
-            const toggle = document.getElementById(`toggle-${id}`);
-            body.classList.toggle('open');
-            toggle.classList.toggle('open');
-        }
-
-        // ============================================================
         // DEPENDENT MANAGEMENT
         // ============================================================
         // ONE template for every row, the first included. The SSN box takes
@@ -1148,19 +1124,31 @@
                 <div class="dependent-row" id="dep-${n}">
                     <div class="dep-row-header">
                         <span class="dep-label">Dependent ${n}</span>
-                        <button class="dep-remove" onclick="removeDependent(${n})"${n === 1 ? ' style="display:none;"' : ''}>✕</button>
+                        <button class="dep-remove" aria-label="Remove dependent ${n}" onclick="removeDependent(${n})"${n === 1 ? ' style="display:none;"' : ''}>✕</button>
                     </div>
                     <div class="form-row">
-                        <input type="text" placeholder="First Name" class="info-input" data-dep="${n}" data-field="firstName">
-                        <input type="text" placeholder="Last Name" class="info-input" data-dep="${n}" data-field="lastName">
+                        <label class="field">First Name
+                            <input type="text" class="info-input" data-dep="${n}" data-field="firstName">
+                        </label>
+                        <label class="field">Last Name
+                            <input type="text" class="info-input" data-dep="${n}" data-field="lastName">
+                        </label>
                     </div>
                     <div class="form-row">
-                        <select class="info-input" data-dep="${n}" data-field="relationship">${optionsHtml(RELATIONSHIPS, 'Relationship to you')}</select>
-                        <select class="info-input info-sm" data-dep="${n}" data-field="months">${optionsHtml(Array.from({ length: 13 }, (_, i) => i), 'Months lived with you')}</select>
+                        <label class="field">Relationship to you
+                            <select class="info-input" data-dep="${n}" data-field="relationship">${optionsHtml(RELATIONSHIPS, 'Relationship to you')}</select>
+                        </label>
+                        <label class="field">Months lived with you
+                            <select class="info-input" data-dep="${n}" data-field="months">${optionsHtml(Array.from({ length: 13 }, (_, i) => i), 'Months lived with you')}</select>
+                        </label>
                     </div>
                     <div class="form-row">
-                        <input type="date" class="info-input" data-dep="${n}" data-field="dob" title="Date of Birth">
-                        <input type="text" placeholder="SSN - last 4 digits" class="info-input" data-dep="${n}" data-field="ssn" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                        <label class="field">Date of birth
+                            <input type="date" class="info-input" data-dep="${n}" data-field="dob">
+                        </label>
+                        <label class="field">SSN - last 4 digits
+                            <input type="text" class="info-input" data-dep="${n}" data-field="ssn" maxlength="4" inputmode="numeric" pattern="[0-9]*">
+                        </label>
                     </div>
                     <div class="form-row">
                         <label class="info-check"><input type="checkbox" data-dep="${n}" data-field="student"> Full-time student</label>
@@ -1200,6 +1188,7 @@
         function removeDependent(id) {
             document.getElementById(`dep-${id}`)?.remove();
             renderChildcareChildren();
+            refreshSubmit();
         }
 
         // ============================================================
@@ -1280,11 +1269,6 @@
             const urlParams = new URLSearchParams(window.location.search);
             sessionToken = urlParams.get('token') || parts[parts.length - 1];
 
-            if (!sessionToken || sessionToken === 'upload' || sessionToken === '') {
-                showError('Invalid Link', 'This upload link appears to be invalid. Please check the link you received or contact your tax preparer for a new one.');
-                return;
-            }
-
             // DEMO ONLY ON REQUEST. The upload screen used to appear whenever the
             // session GET failed for any reason but 404/410 - a broken server
             // showed a working form whose every upload then failed. Demo is now
@@ -1293,6 +1277,11 @@
                 document.getElementById('preparerName').textContent = 'Warrior Financial Services';
                 document.getElementById('expiresDate').textContent = '7 days from now';
                 showScreen('uploadScreen');
+                return;
+            }
+
+            if (!sessionToken || sessionToken === 'upload' || sessionToken === 'upload.html') {
+                showError('Invalid Link', 'This upload link appears to be invalid. Please check the link you received or contact your tax preparer for a new one.');
                 return;
             }
 
@@ -1367,9 +1356,10 @@
             const files = Array.from(fileList);
             const maxSize = 10 * 1024 * 1024; // 10MB
 
+            const errors = [];
             files.forEach(file => {
                 if (file.size > maxSize) {
-                    alert(`${file.name} is too large (max 10MB). Please use a smaller file.`);
+                    errors.push(`${file.name} is too large (max 10MB). Please use a smaller file.`);
                     return;
                 }
 
@@ -1379,23 +1369,13 @@
                 const tile = tileByKey[category];
                 const entry = { id, file, name: file.name, size: file.size, status: 'ready', type: tile.picker ? '' : tile.key };
 
-                // Create thumbnail for images
-                if (file.type.startsWith('image/')) {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        entry.thumb = e.target.result;
-                        renderFile(category, entry);
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    entry.thumb = null;
-                    renderFile(category, entry);
-                }
-
+                if (file.type.startsWith('image/')) entry.thumb = URL.createObjectURL(file);
                 fileStore[category].push(entry);
+                renderFile(category, entry);
             });
 
             updateCounts();
+            document.getElementById(`error-${category}`).textContent = errors.join(' ');
             // Reset input so same file can be re-added
             document.getElementById(`input-${category}`).value = '';
         }
@@ -1418,6 +1398,8 @@
         }
 
         function removeFile(category, id) {
+            const entry = fileStore[category].find(f => f.id === id);
+            if (entry?.thumb) URL.revokeObjectURL(entry.thumb);
             fileStore[category] = fileStore[category].filter(f => f.id !== id);
             document.getElementById(`file-${id}`)?.remove();
             updateCounts();
@@ -1441,10 +1423,12 @@
 
             const tile = tileByKey[category];
             const pickerHtml = tile.picker
-                ? `<select class="file-type-select" onchange="setFileType('${category}','${entry.id}',this.value)">
+                ? `<label class="field">Form type for ${esc(entry.name)}
+                     <select class="file-type-select" aria-invalid="true" onchange="setFileType('${category}','${entry.id}',this.value)">
                        <option value="">${esc(tile.picker.prompt)}</option>
                        ${tile.picker.options.map(([v, label]) => `<option value="${v}">${esc(label)}</option>`).join('')}
-                   </select>`
+                     </select>
+                   </label>`
                 : '';
 
             div.innerHTML = `
@@ -1453,8 +1437,9 @@
                     <div class="file-name">${esc(entry.name)}</div>
                     <div class="file-size">${formatSize(entry.size)}</div>
                     ${pickerHtml}
+                    <span class="file-status"></span>
                 </div>
-                <button class="file-remove" onclick="removeFile('${category}','${entry.id}')" title="Remove">✕</button>
+                <button class="file-remove" onclick="removeFile('${category}','${entry.id}')" aria-label="Remove ${esc(entry.name)}">✕</button>
             `;
             if (tile.picker) div.classList.add('needs-type');
 
@@ -1465,7 +1450,9 @@
             const entry = fileStore[category].find(f => f.id === id);
             if (!entry) return;
             entry.type = value;
-            document.getElementById(`file-${id}`)?.classList.toggle('needs-type', !value);
+            const row = document.getElementById(`file-${id}`);
+            row.querySelector('select').setAttribute('aria-invalid', String(!value));
+            row.classList.toggle('needs-type', !value);
             refreshSubmit();
         }
 
@@ -1496,36 +1483,46 @@
             document.getElementById('submitBtn').disabled = nothing || missing > 0;
             document.getElementById('submitHint').textContent = missing > 0
                 ? `Choose the form type for ${missing} file${missing > 1 ? 's' : ''} before submitting.`
-                : '';
+                : nothing ? 'Add a document or enter your client information before submitting.' : '';
         }
 
         function hasClientInfo() {
-            const notes = document.getElementById('preparer-notes')?.value?.trim();
-            const depName = namedDependentRows().length > 0;
-            const bankRouting = document.getElementById('bank-routing')?.value?.trim();
-            const childcare = document.getElementById('childcare-name')?.value?.trim();
-            return !!(notes || depName || bankRouting || childcare);
+            const { dependents, childcare, personal, bank, notes } = collectClientInfo();
+            const { children, ...provider } = childcare;
+            return Boolean(dependents.length || notes.trim() || personal.addressChanged || personal.filingStatus ||
+                Object.values(bank).some(Boolean) || children.length || Object.values(provider).some(Boolean));
         }
 
-        // Listen for info input changes to enable submit
         document.addEventListener('input', function(e) {
-            if (e.target.classList.contains('info-input') || e.target.classList.contains('info-textarea')) {
-                if (e.target.closest('#dependents-list')) renderChildcareChildren();
-                refreshSubmit();
-            }
+            if (!e.target.closest('.info-card')) return;
+            if (e.target.closest('#dependents-list')) renderChildcareChildren();
+            refreshSubmit();
         });
 
         // ============================================================
         // SUBMIT ALL FILES + CLIENT INFO
         // ============================================================
         async function submitAll() {
+            const screen = document.getElementById('uploadScreen');
             const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
-            btn.textContent = 'Uploading...';
+            if (btn.disabled || screen.inert) return;
+            screen.inert = true;
+            try {
+                await sendSubmission(btn);
+            } finally {
+                screen.inert = false;
+                if (document.getElementById('infoError').textContent) {
+                    document.getElementById('infoError').focus();
+                }
+            }
+        }
 
-            let uploaded = 0;
-            let failed = 0;
-            const totalFiles = getTotalCount();
+        async function sendSubmission(btn) {
+            btn.disabled = true;
+            const files = Object.values(fileStore).flat();
+            const failedNames = [];
+            let uploaded = files.filter(entry => entry.status === 'uploaded').length;
+            const totalFiles = files.length;
             document.getElementById('infoError').textContent = '';
 
             // A file with no chosen type is never sent under the tile's key.
@@ -1555,71 +1552,58 @@
             if (!infoResponse.ok) {
                 let message = '';
                 try {
-                    const body = await infoResponse.json();
+                    const body = await infoResponse.clone().json();
                     message = (body && (body.error || body.message)) || '';
                 } catch (_) { /* not JSON */ }
-                if (!message) {
+                if (!message && infoResponse.headers.get('content-type')?.startsWith('text/plain')) {
                     try { message = (await infoResponse.text()).trim(); } catch (_) { /* no body */ }
                 }
                 infoRejected(message || `The server did not accept your information (HTTP ${infoResponse.status}).`);
                 return;
             }
 
-            // Then upload files
-            for (const category of Object.keys(fileStore)) {
-                for (const entry of fileStore[category]) {
-                    try {
-                        const formData = new FormData();
-                        formData.append('file', entry.file);
-                        formData.append('category', entry.type);   // the picked value, or the tile's key
-                        formData.append('token', sessionToken);
+            for (const entry of files) {
+                if (entry.status === 'uploaded') continue;
+                const formData = new FormData();
+                formData.append('file', entry.file);
+                formData.append('category', entry.type);
+                formData.append('token', sessionToken);
 
-                        const response = await fetch(`${API_BASE}/api/intelliwarrior/upload/${sessionToken}`, {
-                            method: 'POST',
-                            body: formData
-                        });
-
-                        if (response.ok) {
-                            uploaded++;
-                            const el = document.getElementById(`file-${entry.id}`);
-                            if (el) {
-                                const removeBtn = el.querySelector('.file-remove');
-                                if (removeBtn) {
-                                    removeBtn.outerHTML = '<span class="file-status success">✓ Uploaded</span>';
-                                }
-                            }
-                        } else {
-                            failed++;
-                            const el = document.getElementById(`file-${entry.id}`);
-                            if (el) {
-                                const removeBtn = el.querySelector('.file-remove');
-                                if (removeBtn) {
-                                    removeBtn.outerHTML = '<span class="file-status error">✕ Failed</span>';
-                                }
-                            }
-                        }
-                    } catch (err) {
-                        failed++;
-                        console.error('Upload failed:', err);
-                    }
-
-                    btn.textContent = `Uploading... (${uploaded + failed}/${totalFiles})`;
+                const row = document.getElementById(`file-${entry.id}`);
+                const status = row.querySelector('.file-status');
+                try {
+                    const response = await fetch(`${API_BASE}/api/intelliwarrior/upload/${sessionToken}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    if (!response.ok) throw new Error(`Upload failed (HTTP ${response.status})`);
+                    entry.status = 'uploaded';
+                    uploaded++;
+                    status.className = 'file-status success';
+                    status.textContent = 'Uploaded';
+                    row.querySelector('.file-remove').hidden = true;
+                    const picker = row.querySelector('select');
+                    if (picker) picker.disabled = true;
+                } catch (err) {
+                    failedNames.push(entry.name);
+                    status.className = 'file-status error';
+                    status.textContent = 'Upload failed';
                 }
+                btn.textContent = `Uploading... (${uploaded + failedNames.length}/${totalFiles})`;
             }
 
-            if (failed > 0 && uploaded === 0 && totalFiles > 0) {
-                btn.textContent = 'Upload Failed. Try Again';
+            if (failedNames.length) {
+                document.getElementById('infoError').textContent =
+                    `Could not upload: ${failedNames.join(', ')}. Check your connection and try again.`;
+                btn.textContent = 'Retry submission';
                 btn.disabled = false;
-                alert('Unable to upload files. Please check your connection and try again.');
-            } else {
-                const infoSent = collectClientInfo();
-                const hasInfo = infoSent.dependents.length > 0 || infoSent.notes || infoSent.childcare.providerName || infoSent.bank.routing;
-                const msg = totalFiles > 0 
-                    ? `${uploaded} document${uploaded !== 1 ? 's' : ''} uploaded successfully${hasInfo ? ' + client info submitted' : ''}`
-                    : 'Client information submitted successfully';
-                document.getElementById('successCount').textContent = msg;
-                showScreen('successScreen');
+                return;
             }
+
+            document.getElementById('successCount').textContent = totalFiles
+                ? `${uploaded} document${uploaded !== 1 ? 's' : ''} uploaded successfully${hasClientInfo() ? ' + client info submitted' : ''}`
+                : 'Client information submitted successfully';
+            showScreen('successScreen');
         }
 
         function getTotalCount() {
@@ -1640,6 +1624,7 @@
         document.getElementById('dependents-list').insertAdjacentHTML('beforeend', dependentRowHtml(1));
         document.getElementById('childcare-state').innerHTML = optionsHtml(STATES, 'State');
         renderChildcareChildren();
+        refreshSubmit();
         init();
     </script>
 
