@@ -304,6 +304,39 @@
   .pfeats{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:12px;flex:1}
   .pfeats li{display:grid;grid-template-columns:18px 1fr;gap:12px;align-items:start;font-size:13.5px;color:var(--ink-2);line-height:1.45}
   .pfeats .ck{color:var(--teal);margin-top:3px}
+  #buy-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+    margin-block: 20px;
+    max-width: 52rem;
+  }
+  #buy-form label {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 14rem;
+    min-width: 0;
+    color: var(--ink-2);
+  }
+  #buy-form label input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg-3);
+    border: 1px solid var(--ink-3);
+    border-radius: 8px;
+  }
+  #buy-form :focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+  }
+  @media (max-width: 480px) {
+    #buy-form { flex-direction: column; align-items: stretch; }
+    #buy-form label { flex: auto; }
+  }
   .pcta{display:block;text-align:center;padding:13px;border:1px solid var(--hair-2);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);transition:all .25s;background:var(--bg-3)}
   .pcta:hover{background:var(--bg-2);border-color:var(--ink-3)}
   .pcard.featured .pcta{background:var(--grad);color:#05070c;border-color:transparent}
