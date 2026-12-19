@@ -387,6 +387,14 @@
     .data-row{font-size:12px;padding:10px 0}
   }
 
+  /* Two cards need room for the figures and their inline labels. */
+  @media (max-width:650px){
+    .stats-grid{grid-template-columns:1fr}
+    .stat{border-right:0}
+    .stat .big{font-size:min(62px,16vw)}
+    .stat .big .suf{font-size:min(22px,5.7vw)}
+  }
+
   /* ============ MOBILE (Phones Small) ============ */
   @media (max-width:480px){
     /* Size only. Opacity and the halo are deliberately NOT redeclared here:
@@ -413,8 +421,6 @@
     .hero p.lede{font-size:15px}
     .cta-row{flex-direction:column;gap:10px;align-items:stretch}
     .btn-primary,.btn-ghost{justify-content:center;width:100%}
-    .stats-grid{grid-template-columns:1fr;gap:0}
-    .stat{border-right:0;border-bottom:1px solid var(--hair)}
     .sec-h{font-size:30px}
     .close-card h2{font-size:26px}
     .close-card{padding:40px 20px}
