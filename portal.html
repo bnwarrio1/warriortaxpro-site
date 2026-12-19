@@ -34,34 +34,15 @@
 
         body {
             font-family: 'Outfit', sans-serif;
-            background: var(--bg-primary);
+            background: #000;
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* ═══ BACKGROUND EFFECTS ═══ */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(ellipse at 20% 50%, rgba(0, 188, 212, 0.03) 0%, transparent 50%),
-                        radial-gradient(ellipse at 80% 20%, rgba(0, 229, 255, 0.02) 0%, transparent 50%);
-            z-index: -1;
-            animation: ambientShift 20s ease-in-out infinite alternate;
-        }
-
-        @keyframes ambientShift {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(-2%, 2%) rotate(1deg); }
-        }
-
         /* ═══ HEADER ═══ */
         .header {
-            background: var(--bg-secondary);
+            background: #000;
             border-bottom: 1px solid var(--border);
             padding: 16px 24px;
             display: flex;
@@ -774,7 +755,7 @@
 
         /* ═══ SCROLLBAR ═══ */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
     </style>

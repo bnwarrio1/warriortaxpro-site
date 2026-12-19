@@ -1,5 +1,6 @@
 :root {
     color-scheme: dark;
+    --warrior-bg: #000;
     --bg: #060b14;
     --bg2: #0a1220;
     --bg3: #0f1624;
@@ -18,7 +19,7 @@
 body {
     min-height: 100vh;
     margin: 0;
-    background: radial-gradient(ellipse at top right, rgba(56, 189, 248, .10), transparent 46rem), var(--bg);
+    background: var(--warrior-bg);
     color: var(--text);
     font-family: 'Inter', system-ui, sans-serif;
     line-height: 1.5;
@@ -34,8 +35,7 @@ a { color: var(--cyan); }
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(10, 14, 15, .92);
-    backdrop-filter: saturate(140%) blur(14px);
+    background: var(--warrior-bg);
     border-bottom: 1px solid #1e293b;
 }
 
