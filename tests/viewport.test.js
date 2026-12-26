@@ -30,7 +30,7 @@ test('public pages fit the viewport', async t => {
       });
     }
     if (live) return route.continue();
-    if (!/^(images\/)?[\w.-]+\.(html|css|js|png|ico)$/.test(name)) return route.abort();
+    if (!/^(images\/)?[\w.-]+\.(html|css|js|png|webp|ico)$/.test(name)) return route.abort();
     return route.fulfill({ path: path.join(root, name) });
   });
 
